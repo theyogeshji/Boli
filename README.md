@@ -124,8 +124,8 @@ If you fork Boli, replace the Firebase project ID and web key in `windows/Boli.c
 
 ## Checksums (SHA-256) — v1.2
 Verify your downloads match the release binaries:
-- `Boli.exe`: `A590EAEB98750F51133E0F1EC4F2A3785DBB48455C691A320F850B975B646B6E`
-- `Boli.apk`: `194AEA00A4B6731925DD03B05F43EC650495200021168140E775F5EE59CB5747`
+- `Boli.exe`: `48E3F07930595C5B28ACAAF4BA5BAE91DA70B00EC46045DBCA9ECBE1DEA43FB3`
+- `Boli.apk`: `7885BD8E529522E336A4D826907A1FEBC9E62FA91DEACD6E93951209F97F1AE9`
 
 ## Privacy
 See [PRIVACY.md](PRIVACY.md) for full details (voice/text goes to Groq using your own API key; optional anonymous usage counts are off unless you opt in).
