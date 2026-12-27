@@ -1,0 +1,88 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - redesign-ui
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build and sign Boli.apk
+        env:
+          BOLI_KEYSTORE_B64: ${{ secrets.BOLI_KEYSTORE_B64 }}
+          BOLI_KEYSTORE_PASS: ${{ secrets.BOLI_KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BOLI_KEYSTORE_B64:-}" ] || [ -z "${BOLI_KEYSTORE_PASS:-}" ]; then
+            echo "ERROR: Missing BOLI_KEYSTORE_B64 or BOLI_KEYSTORE_PASS secret."
+            exit 1
+          fi
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          PLATFORM="$(ls -d "$SDK_ROOT"/platforms/android-* | sort -V | tail -n 1)"
+          BUILD_TOOLS="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          ANDROID_JAR="$PLATFORM/android.jar"
+
+          echo "Using platform: $PLATFORM"
+          echo "Using build-tools: $BUILD_TOOLS"
+
+          cd android
+          rm -rf out Boli.apk
+          mkdir -p out/classes
+
+          # 1. Compile pure Java sources targeting Java 8
+          javac -nowarn -encoding UTF-8 --release 8 -cp "$ANDROID_JAR" -d out/classes src/com/theyogeshji/boli/*.java
+
+          # 2. Convert bytecode to DEX using d8
+          "$BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 24 --output out $(find out/classes -name '*.class')
+
+          # 3. Package Android resources and manifest
+          "$BUILD_TOOLS/aapt" package -f -0 arsc -M AndroidManifest.xml -S res -I "$ANDROID_JAR" -F out/unaligned.apk
+
+          # 4. Add classes.dex into APK
+          (cd out && "$BUILD_TOOLS/aapt" add unaligned.apk classes.dex >/dev/null)
+
+          # 5. Zipalign
+          "$BUILD_TOOLS/zipalign" -f 4 out/unaligned.apk out/aligned.apk
+
+          # 6. Restore keystore temporarily outside repo, sign, verify, then delete
+          KS="$RUNNER_TEMP/boli.keystore"
+          trap 'rm -f "$KS"' EXIT
+          printf '%s' "$BOLI_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > "$KS"
+          KS_PASS="$(printf '%s' "$BOLI_KEYSTORE_PASS" | tr -d '\r\n')"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KS" \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$KS_PASS" \
+            --out Boli.apk \
+            out/aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose Boli.apk
+          ls -lh Boli.apk
+
+      - name: Upload Boli.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boli-apk
+          path: android/Boli.apk
+          retention-days: 30
