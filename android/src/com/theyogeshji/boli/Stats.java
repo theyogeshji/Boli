@@ -19,7 +19,7 @@ import org.json.JSONObject;
  * Never sends audio, typed text, special words or the API key.
  */
 final class Stats {
-    static final String VERSION = "1.1";
+    static final String VERSION = "1.2";
     private static final String BASE = "https://firestore.googleapis.com/v1/projects/theboli/databases/(default)/documents/";
     // Public web key. Access is limited by the Firestore rules.
     private static final String KEY = "AIzaSyDw9lcegf8lnGaxModCvXVOxkHk3sd_5vQ";

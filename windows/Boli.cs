@@ -419,7 +419,7 @@ class Overlay : Form
 // Never sends audio, text, special words or the API key.
 class Stats
 {
-    public const string Version = "1.1";
+    public const string Version = "1.2";
     const string Base = "https://firestore.googleapis.com/v1/projects/theboli/databases/(default)/documents/";
     const string Key = "AIzaSyDw9lcegf8lnGaxModCvXVOxkHk3sd_5vQ"; // public web key, limited by Firestore rules
     public const string Notice = "Share usage counts to help improve Boli?\n\n"
