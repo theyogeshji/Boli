@@ -124,7 +124,7 @@ If you fork Boli, replace the Firebase project ID and web key in `windows/Boli.c
 
 ## Checksums (SHA-256) — v1.2
 Verify your downloads match the release binaries:
-- `Boli.exe`: `48E3F07930595C5B28ACAAF4BA5BAE91DA70B00EC46045DBCA9ECBE1DEA43FB3`
+- `Boli.exe`: `A31E0F41A9346E1BFE16DFC29F9D1177A9269C129F788D021C4168813D68A8A5`
 - `Boli.apk`: `7885BD8E529522E336A4D826907A1FEBC9E62FA91DEACD6E93951209F97F1AE9`
 
 ## Privacy
