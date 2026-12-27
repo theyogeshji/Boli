@@ -1,9 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" font-family="Segoe UI, Arial, sans-serif">
-<rect width="1200" height="320" rx="28" fill="#161619"/>
-<text x="80" y="170" font-size="120" font-weight="700" fill="#F2F0F0">Boli</text><circle cx="316" cy="160" r="12" fill="#CE1630"/>
-<text x="84" y="222" font-size="30" fill="#A09CA0">Hold. Speak. Let go.</text>
-<rect x="440" y="90" width="680" height="140" rx="70" fill="#252529" stroke="#CE1630" stroke-width="2"/>
-<circle cx="510" cy="160" r="46" fill="#CE1630"/><rect x="499" y="132" width="22" height="38" rx="11" fill="#fff"/>
-<path d="M490 160a20 20 0 0 0 40 0M510 180v10M498 190h24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<rect x="580" y="153" width="8" height="14" rx="4" fill="#A09CA0"/><rect x="597" y="148" width="8" height="23" rx="4" fill="#A09CA0"/><rect x="614" y="141" width="8" height="38" rx="4" fill="#CE1630"/><rect x="631" y="135" width="8" height="49" rx="4" fill="#CE1630"/><rect x="648" y="135" width="8" height="49" rx="4" fill="#CE1630"/><rect x="665" y="143" width="8" height="34" rx="4" fill="#A09CA0"/><rect x="682" y="148" width="8" height="23" rx="4" fill="#A09CA0"/><rect x="699" y="132" width="8" height="56" rx="4" fill="#CE1630"/><rect x="716" y="119" width="8" height="82" rx="4" fill="#CE1630"/><rect x="733" y="116" width="8" height="88" rx="4" fill="#CE1630"/><rect x="750" y="124" width="8" height="71" rx="4" fill="#CE1630"/><rect x="767" y="143" width="8" height="34" rx="4" fill="#A09CA0"/><rect x="784" y="139" width="8" height="41" rx="4" fill="#CE1630"/><rect x="801" y="119" width="8" height="82" rx="4" fill="#CE1630"/><rect x="818" y="109" width="8" height="103" rx="4" fill="#CE1630"/><rect x="835" y="112" width="8" height="97" rx="4" fill="#CE1630"/><rect x="852" y="127" width="8" height="66" rx="4" fill="#CE1630"/><rect x="869" y="150" width="8" height="21" rx="4" fill="#A09CA0"/><rect x="886" y="134" width="8" height="53" rx="4" fill="#CE1630"/><rect x="903" y="118" width="8" height="83" rx="4" fill="#CE1630"/><rect x="920" y="115" width="8" height="90" rx="4" fill="#CE1630"/><rect x="937" y="123" width="8" height="75" rx="4" fill="#CE1630"/><rect x="954" y="138" width="8" height="43" rx="4" fill="#CE1630"/><rect x="971" y="151" width="8" height="19" rx="4" fill="#A09CA0"/><rect x="988" y="138" width="8" height="44" rx="4" fill="#CE1630"/><rect x="1005" y="133" width="8" height="54" rx="4" fill="#CE1630"/><rect x="1022" y="135" width="8" height="49" rx="4" fill="#CE1630"/><rect x="1039" y="143" width="8" height="34" rx="4" fill="#CE1630"/><rect x="1056" y="150" width="8" height="19" rx="4" fill="#A09CA0"/><rect x="1073" y="152" width="8" height="16" rx="4" fill="#A09CA0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#1D1D22"/>
+    </pattern>
+    <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EB253B" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#EB253B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Matte obsidian canvas with subtle dot-matrix pattern -->
+  <rect width="1200" height="320" rx="28" fill="#0D0D0F"/>
+  <rect width="1200" height="320" rx="28" fill="url(#dots)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="27.25" fill="none" stroke="#2A2A2F" stroke-width="1.5"/>
+
+  <!-- Subtle ambient signal glow behind floating capsule -->
+  <ellipse cx="790" cy="160" rx="340" ry="120" fill="url(#redGlow)"/>
+
+  <!-- Left brand wordmark: BOLI. + tagline -->
+  <text x="82" y="170" font-size="116" font-weight="800" letter-spacing="2" fill="#F4F4F6">BOLI</text>
+  <circle cx="354" cy="158" r="11" fill="#EB253B"/>
+  <text x="86" y="218" font-size="24" font-weight="500" letter-spacing="1.2" fill="#8E8E93">Hold. Speak. Let go.</text>
+  <rect x="86" y="242" width="188" height="28" rx="14" fill="#161619" stroke="#2A2A2F" stroke-width="1"/>
+  <circle cx="104" cy="256" r="4" fill="#EB253B"/>
+  <text x="116" y="261" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#F4F4F6">WINDOWS &amp; ANDROID</text>
+
+  <!-- Right hardware floating capsule with LED dot-matrix waveform -->
+  <rect x="468" y="96" width="650" height="128" rx="64" fill="#141416" stroke="#2A2A2F" stroke-width="2"/>
+  <rect x="470" y="98" width="646" height="124" rx="62" fill="none" stroke="#EB253B" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Tactile red signal button on left of capsule -->
+  <circle cx="534" cy="160" r="44" fill="#EB253B" fill-opacity="0.18"/>
+  <circle cx="534" cy="160" r="30" fill="#EB253B"/>
+  <rect x="518" y="154" width="4" height="12" rx="2" fill="#FFFFFF"/>
+  <rect x="525" y="148" width="4" height="24" rx="2" fill="#FFFFFF"/>
+  <rect x="532" y="142" width="4" height="36" rx="2" fill="#FFFFFF"/>
+  <rect x="539" y="149" width="4" height="22" rx="2" fill="#FFFFFF"/>
+  <rect x="546" y="155" width="4" height="10" rx="2" fill="#FFFFFF"/>
+
+  <!-- Stacked LED dot-matrix waveform bars (22 columns) -->
+  <g>
+    <!-- col 0 -->
+    <circle cx="606" cy="160" r="4" fill="#8E8E93"/>
+    <!-- col 1 -->
+    <circle cx="628" cy="148" r="4" fill="#8E8E93"/><circle cx="628" cy="160" r="4" fill="#F4F4F6"/><circle cx="628" cy="172" r="4" fill="#8E8E93"/>
+    <!-- col 2 -->
+    <circle cx="650" cy="136" r="4" fill="#EB253B"/><circle cx="650" cy="148" r="4" fill="#EB253B"/><circle cx="650" cy="160" r="4" fill="#EB253B"/><circle cx="650" cy="172" r="4" fill="#EB253B"/><circle cx="650" cy="184" r="4" fill="#EB253B"/>
+    <!-- col 3 -->
+    <circle cx="672" cy="124" r="4" fill="#EB253B"/><circle cx="672" cy="136" r="4" fill="#EB253B"/><circle cx="672" cy="148" r="4" fill="#EB253B"/><circle cx="672" cy="160" r="4" fill="#EB253B"/><circle cx="672" cy="172" r="4" fill="#EB253B"/><circle cx="672" cy="184" r="4" fill="#EB253B"/><circle cx="672" cy="196" r="4" fill="#EB253B"/>
+    <!-- col 4 -->
+    <circle cx="694" cy="136" r="4" fill="#EB253B"/><circle cx="694" cy="148" r="4" fill="#EB253B"/><circle cx="694" cy="160" r="4" fill="#EB253B"/><circle cx="694" cy="172" r="4" fill="#EB253B"/><circle cx="694" cy="184" r="4" fill="#EB253B"/>
+    <!-- col 5 -->
+    <circle cx="716" cy="148" r="4" fill="#8E8E93"/><circle cx="716" cy="160" r="4" fill="#F4F4F6"/><circle cx="716" cy="172" r="4" fill="#8E8E93"/>
+    <!-- col 6 -->
+    <circle cx="738" cy="160" r="4" fill="#3A3A42"/>
+    <!-- col 7 -->
+    <circle cx="760" cy="148" r="4" fill="#EB253B"/><circle cx="760" cy="160" r="4" fill="#EB253B"/><circle cx="760" cy="172" r="4" fill="#EB253B"/>
+    <!-- col 8 -->
+    <circle cx="782" cy="124" r="4" fill="#EB253B"/><circle cx="782" cy="136" r="4" fill="#EB253B"/><circle cx="782" cy="148" r="4" fill="#EB253B"/><circle cx="782" cy="160" r="4" fill="#EB253B"/><circle cx="782" cy="172" r="4" fill="#EB253B"/><circle cx="782" cy="184" r="4" fill="#EB253B"/><circle cx="782" cy="196" r="4" fill="#EB253B"/>
+    <!-- col 9 -->
+    <circle cx="804" cy="112" r="4" fill="#EB253B"/><circle cx="804" cy="124" r="4" fill="#EB253B"/><circle cx="804" cy="136" r="4" fill="#EB253B"/><circle cx="804" cy="148" r="4" fill="#EB253B"/><circle cx="804" cy="160" r="4" fill="#EB253B"/><circle cx="804" cy="172" r="4" fill="#EB253B"/><circle cx="804" cy="184" r="4" fill="#EB253B"/><circle cx="804" cy="196" r="4" fill="#EB253B"/><circle cx="804" cy="208" r="4" fill="#EB253B"/>
+    <!-- col 10 -->
+    <circle cx="826" cy="136" r="4" fill="#EB253B"/><circle cx="826" cy="148" r="4" fill="#EB253B"/><circle cx="826" cy="160" r="4" fill="#EB253B"/><circle cx="826" cy="172" r="4" fill="#EB253B"/><circle cx="826" cy="184" r="4" fill="#EB253B"/>
+    <!-- col 11 -->
+    <circle cx="848" cy="148" r="4" fill="#8E8E93"/><circle cx="848" cy="160" r="4" fill="#F4F4F6"/><circle cx="848" cy="172" r="4" fill="#8E8E93"/>
+    <!-- col 12 -->
+    <circle cx="870" cy="160" r="4" fill="#F4F4F6"/>
+    <!-- col 13 -->
+    <circle cx="892" cy="136" r="4" fill="#EB253B"/><circle cx="892" cy="148" r="4" fill="#EB253B"/><circle cx="892" cy="160" r="4" fill="#EB253B"/><circle cx="892" cy="172" r="4" fill="#EB253B"/><circle cx="892" cy="184" r="4" fill="#EB253B"/>
+    <!-- col 14 -->
+    <circle cx="914" cy="124" r="4" fill="#EB253B"/><circle cx="914" cy="136" r="4" fill="#EB253B"/><circle cx="914" cy="148" r="4" fill="#EB253B"/><circle cx="914" cy="160" r="4" fill="#EB253B"/><circle cx="914" cy="172" r="4" fill="#EB253B"/><circle cx="914" cy="184" r="4" fill="#EB253B"/><circle cx="914" cy="196" r="4" fill="#EB253B"/>
+    <!-- col 15 -->
+    <circle cx="936" cy="136" r="4" fill="#EB253B"/><circle cx="936" cy="148" r="4" fill="#EB253B"/><circle cx="936" cy="160" r="4" fill="#EB253B"/><circle cx="936" cy="172" r="4" fill="#EB253B"/><circle cx="936" cy="184" r="4" fill="#EB253B"/>
+    <!-- col 16 -->
+    <circle cx="958" cy="148" r="4" fill="#EB253B"/><circle cx="958" cy="160" r="4" fill="#EB253B"/><circle cx="958" cy="172" r="4" fill="#EB253B"/>
+    <!-- col 17 -->
+    <circle cx="980" cy="148" r="4" fill="#8E8E93"/><circle cx="980" cy="160" r="4" fill="#F4F4F6"/><circle cx="980" cy="172" r="4" fill="#8E8E93"/>
+    <!-- col 18 -->
+    <circle cx="1002" cy="136" r="4" fill="#8E8E93"/><circle cx="1002" cy="148" r="4" fill="#F4F4F6"/><circle cx="1002" cy="160" r="4" fill="#F4F4F6"/><circle cx="1002" cy="172" r="4" fill="#F4F4F6"/><circle cx="1002" cy="184" r="4" fill="#8E8E93"/>
+    <!-- col 19 -->
+    <circle cx="1024" cy="148" r="4" fill="#8E8E93"/><circle cx="1024" cy="160" r="4" fill="#F4F4F6"/><circle cx="1024" cy="172" r="4" fill="#8E8E93"/>
+    <!-- col 20 -->
+    <circle cx="1046" cy="160" r="4" fill="#8E8E93"/>
+    <!-- col 21 -->
+    <circle cx="1068" cy="160" r="4" fill="#3A3A42"/>
+  </g>
 </svg>

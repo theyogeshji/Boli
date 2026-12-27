@@ -1,0 +1,8 @@
+*.keystore
+*.jks
+android/out/
+android/*.apk
+out/
+windows/Boli.exe
+*.exe
+*.apk
